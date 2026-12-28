@@ -490,5 +490,5 @@ sky0();
 const fonts=document.fonts?Promise.all([document.fonts.load('700 12px "JetBrains Mono"',"люблю"),document.fonts.load('italic 500 40px "Cormorant Infant"',"ты")]).catch(()=>{}):Promise.resolve();
 Promise.race([fonts,new Promise(r=>setTimeout(r,1500))]).then(()=>{resize();start();requestAnimationFrame(loop)});
 </script>
-</body>
+<style>#cr{position:fixed;left:16px;top:calc(env(safe-area-inset-top) + 14px);font-size:14px;color:#c98b8b;text-decoration:none;opacity:0;pointer-events:none;transition:opacity 1.5s}#cr.on{opacity:.9;pointer-events:auto}</style><a id="cr" href="https://www.joshwoodward.com/song/Perfect" target="_blank" rel="noopener">♪ Josh Woodward, «Perfect», CC BY 4.0</a><script>{const a=new Audio("https://www.joshwoodward.com/mp3/JoshWoodward-AttS-05-Perfect.mp3");a.loop=true;a.preload="auto";a.volume=0;let v=0,on=false;const go=()=>{on=true;if(a.paused&&!document.hidden)a.play().catch(()=>{})};["pointerdown","pointerup","touchend","click","keydown"].forEach(n=>addEventListener(n,go,true));document.addEventListener("visibilitychange",()=>{if(document.hidden)a.pause();else if(on)go()});setInterval(()=>{const q=scene==="intro"||scene==="hold";v+=((q?.2:.65)-v)*.06;a.volume=v;a.muted=muted;$("cr").classList.toggle("on",scene==="sky")},100)}</script></body>
 </html>

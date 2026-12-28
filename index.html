@@ -345,7 +345,7 @@ function start(){go("intro");charge=0;yaw=0;yv=0;parts=[];fall=[];floats=[];shoo
 function wind(dt,p,k){const a=Math.sin(p.y*.011+T*.9+p.s*.3)*1.7+Math.cos(p.x*.009-T*.6)*1.7;p.vx+=(Math.cos(a)*46-p.vx*.5)*dt*k;p.vy+=(Math.sin(a)*46-34-p.vy*.5)*dt*k;p.x+=p.vx*dt;p.y+=p.vy*dt}
 
 function frame(dt){
-  T+=dt;s+=dt;music();
+  T+=dt;s+=dt;
   const X=W/2,Y=H*.41,S=Math.min(W*.41,H*.215);
   yaw+=yv*dt;if(!down)yv*=Math.exp(-dt*1.6);
   cx.globalCompositeOperation="source-over";cx.globalAlpha=1;cx.fillStyle="#050205";cx.fillRect(0,0,cv.width,cv.height);
